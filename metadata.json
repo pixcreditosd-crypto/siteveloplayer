@@ -1,0 +1,6 @@
+{
+  "name": "VELOPLAYER",
+  "description": "A TV do futuro com streaming em 4K HDR, áudio espacial Dolby Atmos e grade interativa de canais ao vivo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
