@@ -7,7 +7,7 @@ import {
 
 export function Footer() {
   return (
-    <footer className="bg-[#030A11] border-t border-[#142A3E] py-12">
+    <footer className="bg-[#030A11] border-t border-[#142A3E] pt-12 pb-20">
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <a

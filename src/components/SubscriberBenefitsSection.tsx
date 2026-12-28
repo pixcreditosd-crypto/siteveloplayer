@@ -106,10 +106,10 @@ export function SubscriberBenefitsSection() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#118CD6] hover:bg-[#0D78B8] rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2]"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#118CD6] hover:bg-[#0D78B8] rounded-md transition-all velo-cta-glow whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2]"
               >
                 <MessageCircle className="w-4 h-4" />
-                Pedir teste grátis (6h)
+                Fechar plano / Teste 6h
               </a>
 
               <a

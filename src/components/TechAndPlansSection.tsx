@@ -31,7 +31,7 @@ export const PLANS: PlanOption[] = [
       'Guia interativo com lembretes de programação',
       'Áudio estéreo em alta definição',
     ],
-    ctaLabel: 'Escolher Essencial',
+    ctaLabel: 'Fechar plano Essencial',
   },
   {
     id: 'familia-4k',
@@ -46,7 +46,7 @@ export const PLANS: PlanOption[] = [
       'Canais 4K HDR e áudio Dolby Atmos selecionados',
       'Replay de 7 dias nos principais canais',
     ],
-    ctaLabel: 'Teste grátis de 6 horas',
+    ctaLabel: 'Fechar Família 4K agora',
   },
   {
     id: 'ultra-cinema',
@@ -60,7 +60,7 @@ export const PLANS: PlanOption[] = [
       'Multi-câmera exclusiva em eventos esportivos',
       'Prioridade de taxa de bits de até 45 Mbps',
     ],
-    ctaLabel: 'Escolher Ultra Cinema',
+    ctaLabel: 'Fechar Ultra Cinema',
   },
 ];
 
@@ -343,7 +343,7 @@ export function TechAndPlansSection({
             ))}
           </div>
 
-          <div className="mt-8 bg-[#08131E] border border-[#163047] rounded-xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="mt-8 velo-frame rounded-xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
               <p className="text-xs font-medium text-[#5CC0F2]">
                 Instalação direta · Android TV, TV Box e celular
@@ -438,13 +438,15 @@ export function TechAndPlansSection({
                   ? plan.annualMonthlyPrice
                   : plan.monthlyPrice;
 
+              const dailyCost = price / 30;
+
               return (
                 <div
                   key={plan.id}
-                  className={`flex flex-col justify-between rounded-xl p-7 border transition-colors ${
+                  className={`flex flex-col justify-between rounded-xl p-7 transition-all ${
                     plan.highlighted
-                      ? 'bg-[#0A1A2A] border-[#1A94DA]'
-                      : 'bg-[#08131E] border-[#163047]'
+                      ? 'velo-frame'
+                      : 'bg-[#08131E] border border-[#163047]'
                   }`}
                 >
                   <div>
@@ -453,8 +455,8 @@ export function TechAndPlansSection({
                         {plan.name}
                       </h3>
                       {plan.highlighted && (
-                        <span className="text-xs font-medium text-[#5CC0F2]">
-                          Mais escolhido
+                        <span className="text-xs font-medium text-[#0FC978]">
+                          Melhor escolha
                         </span>
                       )}
                     </div>
@@ -462,11 +464,16 @@ export function TechAndPlansSection({
                       {plan.description}
                     </p>
 
-                    <div className="mt-6 pb-6 border-b border-[#142A3E] flex items-baseline gap-1.5">
-                      <span className="font-display text-4xl font-bold tabular-nums text-[#F2F7FC]">
-                        {formatBRL(price)}
-                      </span>
-                      <span className="text-xs text-[#9CB0C3]">/mês</span>
+                    <div className="mt-6 pb-6 border-b border-[#142A3E]">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="font-display text-4xl font-bold tabular-nums text-[#F2F7FC]">
+                          {formatBRL(price)}
+                        </span>
+                        <span className="text-xs text-[#9CB0C3]">/mês</span>
+                      </div>
+                      <p className="mt-1.5 text-xs font-mono tabular-nums text-[#5CC0F2]">
+                        Equivale a {formatBRL(dailyCost)} por dia
+                      </p>
                     </div>
 
                     <ul className="mt-6 space-y-3">
@@ -488,9 +495,9 @@ export function TechAndPlansSection({
                   <button
                     type="button"
                     onClick={() => onSelectPlan(plan, billingCycle)}
-                    className={`mt-8 w-full py-3 px-4 text-sm font-semibold rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2] ${
+                    className={`mt-8 w-full py-3.5 px-4 text-sm font-semibold rounded-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2] ${
                       plan.highlighted
-                        ? 'bg-[#118CD6] hover:bg-[#0D78B8] text-white'
+                        ? 'bg-[#118CD6] hover:bg-[#0D78B8] text-white velo-cta-glow'
                         : 'bg-[#0C1D2E] hover:bg-[#132C44] border border-[#1E3B56] text-[#F2F7FC]'
                     }`}
                   >

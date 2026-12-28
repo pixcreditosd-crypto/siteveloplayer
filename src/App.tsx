@@ -5,6 +5,11 @@
 
 import {useEffect, useMemo, useState} from 'react';
 import {CinemaModal} from './components/CinemaModal';
+import {
+  FaqAndClosingSection,
+  SavingsComparisonSection,
+  StickyConversionBar,
+} from './components/ConversionSections';
 import {Footer} from './components/Footer';
 import {Header} from './components/Header';
 import {HeroSection} from './components/HeroSection';
@@ -191,14 +196,22 @@ export default function App() {
         />
 
         <TechAndPlansSection
-          middleSlot={<SubscriberBenefitsSection />}
+          middleSlot={
+            <>
+              <SubscriberBenefitsSection />
+              <SavingsComparisonSection />
+            </>
+          }
           onSelectPlan={(plan, cycle) =>
             setTrialModal({open: true, plan, cycle})
           }
         />
+
+        <FaqAndClosingSection />
       </main>
 
       <Footer />
+      <StickyConversionBar />
 
       <CinemaModal
         isOpen={cinemaOpen}

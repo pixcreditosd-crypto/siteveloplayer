@@ -193,7 +193,7 @@ export function LiveGuideSection({
         {/* Active 4K Theater Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
           {/* Player Screen (8 cols) */}
-          <div className="lg:col-span-8 flex flex-col bg-[#08131E] border border-[#163047] rounded-xl overflow-hidden">
+          <div className="lg:col-span-8 flex flex-col velo-frame rounded-xl overflow-hidden">
             <div className="relative aspect-video bg-[#02070D] overflow-hidden">
               {activeChannel.image && !imgErrors[activeChannel.id] ? (
                 <img
@@ -377,7 +377,7 @@ export function LiveGuideSection({
           </div>
 
           {/* Active Channel Information & Stream Controls (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col justify-between bg-[#08131E] border border-[#163047] rounded-xl p-6">
+          <div className="lg:col-span-4 flex flex-col justify-between velo-frame rounded-xl p-6">
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">

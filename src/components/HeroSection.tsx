@@ -71,14 +71,18 @@ export function HeroSection({
           />
         )}
 
-        {/* Measured navy contrast scrims guaranteeing WCAG AA text contrast */}
+        {/* Measured futuristic navy contrast scrims guaranteeing WCAG AA text contrast */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#030A11] via-[#030A11]/85 to-[#030A11]/25"
+          className="absolute inset-0 bg-gradient-to-r from-[#030A11] via-[#030A11]/86 to-[#030A11]/25"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#030A11] via-[#030A11]/35 to-[#030A11]/55"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 velo-ambient-radial pointer-events-none"
         />
       </div>
 
@@ -120,21 +124,21 @@ export function HeroSection({
                 <span aria-hidden="true" className="text-[#3C5C78]">
                   ·
                 </span>
-                <span className="text-[#9CB0C3]">Versão {APK_VERSION}</span>
+                <span className="text-[#0FC978]">Teste grátis de 6h</span>
               </>
             )}
           </div>
 
-          <h1 className="font-display font-bold text-[#F2F7FC] tracking-[-0.035em] leading-[1.05] text-[clamp(2.35rem,4.4vw,4rem)]">
+          <h1 className="font-display font-bold text-[#F2F7FC] tracking-[-0.035em] leading-[1.04] text-[clamp(2.45rem,4.6vw,4.15rem)]">
             {previewChannel && activeProgram
               ? activeProgram.title
-              : 'Ao vivo, filmes e séries em 4K, tudo em um só lugar.'}
+              : 'Pare de pagar caro em vários apps. Tenha tudo em 4K aqui.'}
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-[#B5C6D6] leading-relaxed max-w-xl">
             {previewChannel && activeProgram
               ? activeProgram.synopsis
-              : 'Mais de 40 mil conteúdos entre canais ao vivo, filmes e séries com troca instantânea, imagem 4K HDR a 60 fps e ativação rápida pelo WhatsApp.'}
+              : 'Mais de 40 mil conteúdos ao vivo, filmes e séries a partir de R$ 23,90/mês. Teste 6 horas grátis e feche seu plano direto pelo WhatsApp.'}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-5">
@@ -142,32 +146,36 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={() => onTuneAndScroll(previewChannel.id)}
-                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white bg-[#118CD6] hover:bg-[#0D78B8] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2]"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-[#118CD6] hover:bg-[#0D78B8] rounded-md transition-all velo-cta-glow whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2]"
               >
                 <Play className="w-4 h-4 fill-current" />
                 Sintonizar {previewChannel.name}
               </button>
             ) : (
               <a
+                href={getWhatsAppUrl(
+                  'Olá! Quero fechar minha assinatura do VELOPLAYER e liberar meu acesso.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-[#118CD6] hover:bg-[#0D78B8] rounded-md transition-all velo-cta-glow whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2]"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Assinar agora no WhatsApp
+              </a>
+            )}
+
+            {!previewChannel && (
+              <a
                 href={APK_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white bg-[#118CD6] hover:bg-[#0D78B8] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2]"
+                className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[#5CC0F2] hover:text-white border-b border-[#5CC0F2]/40 hover:border-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5CC0F2] rounded-sm"
               >
                 <Download className="w-4 h-4" />
                 Baixar APK {APK_VERSION}
               </a>
             )}
-
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[#0FC978] hover:text-white border-b border-[#0FC978]/40 hover:border-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0FC978] rounded-sm"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Teste grátis de 6h
-            </a>
 
             {!previewChannel && (
               <button
@@ -182,12 +190,12 @@ export function HeroSection({
           </div>
 
           <p className="mt-4 text-xs text-[#9CB0C3]">
-            Teste grátis de 6 horas e ativação via WhatsApp:{' '}
+            Sem fidelidade · Liberação imediata no WhatsApp{' '}
             <a
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono tabular-nums text-[#C5D4E2] hover:text-[#5CC0F2] transition-colors"
+              className="font-mono tabular-nums text-[#0FC978] hover:underline"
             >
               {WHATSAPP_NUMBER_DISPLAY}
             </a>
@@ -213,7 +221,7 @@ export function HeroSection({
               Destaques no ar agora — selecione para pré-visualizar
             </span>
             <span className="hidden sm:inline text-xs font-mono tabular-nums text-[#5CC0F2]">
-              60 fps · HDR10+
+              60 fps · HDR10+ · +40 mil títulos
             </span>
           </div>
 
@@ -227,10 +235,10 @@ export function HeroSection({
                   key={channel.id}
                   type="button"
                   onClick={() => setHeroPreviewId(channel.id)}
-                  className={`group text-left p-3.5 rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#118CD6] ${
+                  className={`group text-left p-3.5 rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#118CD6] ${
                     isSelected
-                      ? 'bg-[#0E2740]/95 border-[#1A94DA]'
-                      : 'bg-[#08131E]/82 hover:bg-[#0C1D2E]/92 border-[#163047]'
+                      ? 'velo-frame bg-[#0E2740]/95'
+                      : 'bg-[#08131E]/82 hover:bg-[#0C1D2E]/92 border-[#163047] hover:border-[#1A94DA]/50'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs text-[#9CB0C3]">
