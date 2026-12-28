@@ -1,3 +1,10 @@
+import heroBackdropImg from '../assets/images/hero_veloplayer_cinema_1798434628401.jpg';
+import imgSports from '../assets/images/channel_sports_stadium_1798434628631.jpg';
+import imgCinema from '../assets/images/channel_cinema_noir_1798434630312.jpg';
+import imgDoc from '../assets/images/channel_doc_ocean_1798434629806.jpg';
+import imgNews from '../assets/images/channel_news_studio_1798434632292.jpg';
+import imgMusic from '../assets/images/channel_music_stage_1798434632745.jpg';
+
 export type ChannelCategory =
   | 'Esportes'
   | 'Cinema'
@@ -37,19 +44,13 @@ export interface Channel {
   programs: ProgramSlot[];
 }
 
-export const HERO_BACKDROP =
-  '/src/assets/images/hero_veloplayer_cinema_1798434628401.jpg';
+export const HERO_BACKDROP = heroBackdropImg;
 
-const IMG_SPORTS =
-  '/src/assets/images/channel_sports_stadium_1798434628631.jpg';
-const IMG_CINEMA =
-  '/src/assets/images/channel_cinema_noir_1798434630312.jpg';
-const IMG_DOC =
-  '/src/assets/images/channel_doc_ocean_1798434629806.jpg';
-const IMG_NEWS =
-  '/src/assets/images/channel_news_studio_1798434632292.jpg';
-const IMG_MUSIC =
-  '/src/assets/images/channel_music_stage_1798434632745.jpg';
+const IMG_SPORTS = imgSports;
+const IMG_CINEMA = imgCinema;
+const IMG_DOC = imgDoc;
+const IMG_NEWS = imgNews;
+const IMG_MUSIC = imgMusic;
 
 export const CHANNELS: Channel[] = [
   {
