@@ -50,6 +50,12 @@ export function Footer() {
             Planos
           </a>
           <a
+            href="#trabalhe-conosco"
+            className="hover:text-[#5CC0F2] transition-colors"
+          >
+            Trabalhe conosco
+          </a>
+          <a
             href={APK_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"

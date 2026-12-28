@@ -20,6 +20,7 @@ import {
   TechAndPlansSection,
 } from './components/TechAndPlansSection';
 import {TrialModal} from './components/TrialModal';
+import {WorkWithUsSection} from './components/WorkWithUsSection';
 import {
   CHANNELS,
   getElapsedMinutes,
@@ -207,6 +208,7 @@ export default function App() {
           }
         />
 
+        <WorkWithUsSection />
         <FaqAndClosingSection />
       </main>
 

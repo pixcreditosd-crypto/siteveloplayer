@@ -4,10 +4,10 @@ import {APK_DOWNLOAD_URL} from '../data/links';
 
 const NAV_LINKS = [
   {href: '#grade', label: 'Grade'},
-  {href: '#tecnologia', label: 'Tecnologia'},
   {href: '#dispositivos', label: 'Dispositivos'},
   {href: '#vantagens', label: 'Vantagens'},
   {href: '#planos', label: 'Planos'},
+  {href: '#trabalhe-conosco', label: 'Trabalhe conosco'},
 ];
 
 export function Header() {
